@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Personal Hub 🧠📌  
+Plataforma integral de gestión personal: **gastos**, **recursos (cursos/notas/archivos)** y organización general, construida con **Next.js 16** y un enfoque **modular**.
 
-## Getting Started
+---
 
-First, run the development server:
+## ✨ Objetivo
+Centralizar en una sola app:
+- Registro y análisis de **gastos** (manual + carga masiva CSV).
+- Gestión de **recursos** (cursos, notas en Markdown, archivos).
+- Autenticación propia con **JWT (Access + Refresh)**.
+- Almacenamiento seguro de archivos en **Azure Blob Storage (SAS)**.
+- Persistencia en **PostgreSQL (Supabase)** mediante **Prisma**.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🧩 Módulos Principales
+### ✅ Auth
+- Login/Logout
+- Refresh token
+- Protección de rutas privadas
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 💸 Gastos
+- CRUD completo
+- Categorías + filtros por tiempo
+- DataGrid (MUI)
+- Gráficos básicos
+- Importación de CSV con validación
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 📚 Recursos
+- Cursos + secciones
+- Notas con soporte Markdown
+- Subida de archivos (PDF y otros) a Azure Blob
+- SAS tokens para accesos seguros
+- Búsqueda y tags
+- Seguimiento de progreso
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🛠 Stack Tecnológico (V2)
+**Frontend**
+- Next.js 16 (App Router)
+- React + TypeScript
+- Material UI (MUI)
+- TanStack Query
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Backend**
+- Next.js Route Handlers (API en `app/api`)
+- JWT (Access + Refresh)
+- Zod (validación)
+- Prisma (ORM)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Infraestructura**
+- PostgreSQL (Supabase)
+- Azure Blob Storage (contenedor privado + SAS)
 
-## Deploy on Vercel
+**DevOps / Calidad**
+- Vercel
+- ESLint + Prettier
+- Git
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🏗 Arquitectura y estructura modular
+El proyecto sigue un enfoque por **dominios** (módulos) para escalar sin caos.
+
+### Estructura de carpetas (resumen)
+```txt
+src/
+  app/                  # Routing (App Router) + layouts + API routes
+  modules/              # Dominios: auth, expenses, resources
+  components/           # UI global reutilizable (layout + ui)
+  lib/                  # Infra compartida (db, auth, storage, utils)
